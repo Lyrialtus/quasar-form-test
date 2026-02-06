@@ -112,6 +112,3 @@ const remove = (id: string) => {
     </q-form>
   </div>
 </template>
-
-<style scoped lang="sass">
-</style>
