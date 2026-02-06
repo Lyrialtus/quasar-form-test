@@ -3,6 +3,11 @@ import { defineStore, acceptHMRUpdate } from 'pinia'
 
 interface Item {
   id: string
+  tags: string
+  type: string
+  login: string
+  password: null | string
+  showPassword: boolean
 }
 
 const config = {
@@ -14,6 +19,11 @@ const config = {
 export const useStateStore = defineStore('state', () => {
   const s = reactive({
     items: [] as Item[],
+    rules: {
+      nonempty: (val: null | string) => !!val || 'Required!',
+      max50: (val: null | string) => (!val || val.length <= 50) || 'Max length is 50 symbols!',
+      max100: (val: null | string) => (!val || val.length <= 100) || 'Max length is 100 symbols!',
+    },
   })
 
   return { s }

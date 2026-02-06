@@ -3,7 +3,14 @@ import { useStateStore } from '@/stores/state'
 
 const { s } = useStateStore()
 
-const add = () => s.items.push({ id: crypto.randomUUID() })
+const add = () => s.items.push({
+  id: crypto.randomUUID(),
+  tags: '',
+  type: 'Local',
+  login: '',
+  password: null,
+  showPassword: false,
+})
 
 const remove = (id: string) => {
   s.items = s.items.filter(item => item.id !== id)
@@ -12,8 +19,8 @@ const remove = (id: string) => {
 
 <template>
   <div class="q-pa-md">
-    <p class="text-white">
-      Test
+    <div class="q-mx-md q-pa-md text-white row items-center">
+      <span class="q-mr-md text-h5">Accounts</span>
       <q-btn
         outline
         color="blue-grey-3"
@@ -21,25 +28,66 @@ const remove = (id: string) => {
         class="q-pa-sm"
         @click="add"
       />
-    </p>
-    <q-banner dense class="text-white bg-black">
-      <q-icon name="sym_o_help" color="blue-grey-3" />
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit
+    </div>
+    <q-banner dense class="text-white bg-black q-mb-md q-mx-lg">
+      <q-icon name="sym_o_help" color="blue-grey-3" size="md" />
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit ;
     </q-banner>
-    <div v-for="item in s.items" :key="item.id">
-      <div class="row flex-center no-wrap">
-        <div class="text-grey">
-          {{ item.id }}
-        </div>
+    <q-form v-for="item in s.items" :key="item.id">
+      <div class="row flex-center no-wrap q-gutter-sm q-py-xs q-mx-md">
+        <q-input
+          v-model="item.tags"
+          outlined
+          label="Tags"
+          class="col-3"
+          :rules="[s.rules.max50]"
+          lazy-rules
+        />
+        <q-select
+          v-model="item.type"
+          outlined
+          :options="['Local', 'LDAP']"
+          label="Type"
+          class="col-2"
+          :rules="[s.rules.nonempty]"
+          @update:model-value="item.password = null"
+        />
+        <q-input
+          v-model="item.login"
+          outlined
+          label="Login"
+          :class="item.type === 'LDAP' ? 'col-6': 'col-3'"
+          :rules="[s.rules.nonempty, s.rules.max100]"
+          lazy-rules
+        />
+        <q-input
+          v-show="item.type !== 'LDAP'"
+          v-model="item.password"
+          outlined
+          :type="item.showPassword ? 'text': 'password'"
+          label="Password"
+          autocomplete="off"
+          class="col-3"
+          :rules="[s.rules.nonempty, s.rules.max100]"
+          lazy-rules
+        >
+          <template #append>
+            <q-icon
+              :name="item.showPassword ? 'sym_o_visibility' : 'sym_o_visibility_off'"
+              class="cursor-pointer"
+              @click="item.showPassword = !item.showPassword"
+            />
+          </template>
+        </q-input>
         <q-btn
           flat
           icon="sym_o_delete"
-          class="q-pa-sm"
           color="blue-grey-3"
+          class="q-pa-sm"
           @click="remove(item.id)"
         />
       </div>
-    </div>
+    </q-form>
   </div>
 </template>
 
