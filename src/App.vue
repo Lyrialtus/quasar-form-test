@@ -1,11 +1,15 @@
 <script setup lang="ts"></script>
 
 <template>
-  <h1 class="test">Test</h1>
+  <div class="q-pa-md">
+    <p class="test">
+      Test
+      <q-btn outline color="primary" icon="add" class="q-pa-sm" />
+    </p>
+  </div>
 </template>
 
-<style scoped>
-.test {
-  color: aliceblue;
-}
+<style scoped lang="sass">
+.test
+  color: aliceblue
 </style>
