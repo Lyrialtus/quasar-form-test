@@ -11,12 +11,12 @@ export default defineConfig({
     vue(),
     vueDevTools(),
     quasar({
-      sassVariables: fileURLToPath(new URL('./src/quasar-variables.sass', import.meta.url))
-    })
+      sassVariables: fileURLToPath(new URL('./src/quasar-variables.sass', import.meta.url)),
+    }),
   ],
   resolve: {
     alias: {
-      '@': fileURLToPath(new URL('./src', import.meta.url))
+      '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
 })
