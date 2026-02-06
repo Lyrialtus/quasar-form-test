@@ -2,7 +2,7 @@ import { reactive } from 'vue'
 import { defineStore, acceptHMRUpdate } from 'pinia'
 
 interface Item {
-  id: number
+  id: string
 }
 
 export const useStateStore = defineStore('state', () => {
