@@ -1,9 +1,14 @@
 import { reactive } from 'vue'
 import { defineStore, acceptHMRUpdate } from 'pinia'
 
-interface Item {
+export interface Tag {
+  text: string
+}
+
+export interface Item {
   id: string
-  tags: string
+  rawTags: string
+  tags: Tag[]
   type: string
   login: string
   password: null | string
